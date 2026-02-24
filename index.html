@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aarya ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', sans-serif;
+}
+
+body{
+height:100vh;
+background: radial-gradient(circle at top, #1a001f, #000000);
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+}
+
+/* Glass Box */
+.container{
+width:90%;
+max-width:600px;
+padding:40px;
+border-radius:20px;
+background: rgba(255,255,255,0.08);
+backdrop-filter: blur(15px);
+box-shadow:0 0 30px rgba(255,0,150,0.4);
+z-index:2;
+}
+
+h1{
+text-align:center;
+margin-bottom:20px;
+color:#ff4da6;
+}
+
+#typing{
+font-size:18px;
+line-height:1.6;
+white-space:pre-line;
+}
+
+/* Floating Hearts */
+.heart{
+position:absolute;
+bottom:-20px;
+color:#ff4da6;
+animation:float 6s linear infinite;
+font-size:20px;
+}
+
+@keyframes float{
+0%{transform:translateY(0) scale(1); opacity:1;}
+100%{transform:translateY(-100vh) scale(1.5); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>My Letter To Aarya ❤️</h1>
+<p id="typing"></p>
+</div>
+
+<script>
+const text = `My dearest Aarya,
+
+No matter what kind of day you are having,
+I want you to remember one thing —
+You are never alone.
+
+If your smile fades,
+I will be the reason it comes back.
+If tears fall from your eyes,
+I will be there to wipe them away.
+
+You don’t have to be strong all the time.
+When you feel tired,
+lean on me.
+
+Through your good days and your bad days,
+through your laughter and your silence,
+I promise I will always stay with you.
+
+Your happiness means everything to me.
+And I will choose you,
+again and again,
+every single day.
+
+Forever yours,
+Shravan ❤️`;
+
+let i = 0;
+function typeWriter(){
+if(i < text.length){
+document.getElementById("typing").innerHTML += text.charAt(i);
+i++;
+setTimeout(typeWriter, 40);
+}
+}
+typeWriter();
+
+/* Floating hearts generator */
+function createHeart(){
+const heart = document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML = "❤️";
+heart.style.left = Math.random() * 100 + "vw";
+heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
